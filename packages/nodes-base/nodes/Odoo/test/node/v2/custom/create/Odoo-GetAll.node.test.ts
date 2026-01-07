@@ -111,7 +111,7 @@ describe('OdooV2', () => {
 						name: 'My Partner Name',
 						vat: 'My Partner VAT',
 					},
-					pairedItem: { item: 0 },
+					pairedItem: { item: 1 },
 				},
 
 				{
