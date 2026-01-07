@@ -25,7 +25,7 @@ export async function execute(
 	const fieldsToCreateOrUpdate: IDataObject = this.getNodeParameter(
 		'fieldsToCreateOrUpdate',
 		index,
-	);
+	) as IDataObject;
 	const fields = processNameValueFields(fieldsToCreateOrUpdate);
 
 	const response = await odooHTTPRequest.call(this, credentials, customResource, 'create', [

@@ -45,7 +45,7 @@ export async function getModelFields(this: ILoadOptionsFunctions): Promise<INode
 	);
 
 	const options = Object.entries(response).map(([key, field]) => {
-		const optionField: { [key: string]: string } = field;
+		const optionField: { [key: string]: string } = field as { [key: string]: string };
 		try {
 			optionField.name = capitalCase(optionField.name);
 		} catch (error) {

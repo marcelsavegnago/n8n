@@ -13,11 +13,11 @@ export async function router(this: IExecuteFunctions) {
 	items = deepCopy(items);
 	const returnData: INodeExecutionData[] = [];
 
-	const resource: string = this.getNodeParameter<OdooV2>('resource', 0);
-	const operation: OdooCRUD = this.getNodeParameter('operation', 0);
+	const resource: string = this.getNodeParameter<OdooV2>('resource', 0) as string;
+	const operation: OdooCRUD = this.getNodeParameter('operation', 0) as OdooCRUD;
 
 	const odooV2: OdooV2 = {
-		resource,
+		resource: resource as 'custom',
 		operation,
 	};
 
@@ -29,7 +29,7 @@ export async function router(this: IExecuteFunctions) {
 
 			switch (odooV2.resource) {
 				case 'custom': {
-					const customResource: string = this.getNodeParameter('customResource', i);
+					const customResource: string = this.getNodeParameter('customResource', i) as string;
 
 					responseData = await custom[odooV2.operation].execute.call(
 						this,

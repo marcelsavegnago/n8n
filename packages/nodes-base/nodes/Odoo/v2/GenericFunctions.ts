@@ -150,7 +150,7 @@ export async function odooGetRequestCredentials(
 	const url = (credentials.url as string).replace(/\/$/, '');
 	const db = odooGetDBName(credentials.db as string, url);
 	const userID = await odooLoginRequest.call(this, credentials);
-	const password: string = credentials.password;
+	const password: string = credentials.password as string;
 	return { url, db, userID, password } satisfies OdooCredentialsInterface;
 }
 
@@ -245,7 +245,7 @@ export function processCustomFilters(
 }
 
 export function processNameValueFields(value: IDataObject) {
-	const data: IOdooNameValueFields = value;
+	const data: IOdooNameValueFields = value as unknown as IOdooNameValueFields;
 	return data?.fields?.reduce((acc, record) => {
 		return Object.assign(acc, { [record.fieldName]: record.fieldValue });
 	}, {});

@@ -120,7 +120,7 @@ describe('OdooV2', () => {
 						name: 'My Partner Name 2',
 						vat: 'My Partner VAT',
 					},
-					pairedItem: { item: 1 },
+					pairedItem: { item: 0 },
 				},
 			],
 		]);
