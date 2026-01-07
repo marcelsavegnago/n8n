@@ -91,7 +91,7 @@ export async function execute(
 	credentials: OdooCredentialsInterface,
 	customResource: string,
 ) {
-	const methodName: string = this.getNodeParameter('methodName', index);
+	const methodName: string = this.getNodeParameter('methodName', index) as string;
 
 	const methodArgsArray = (this.getNodeParameter('methodArgs', index) as IDataObject)?.args;
 	const methodArgsValues = Array.isArray(methodArgsArray)

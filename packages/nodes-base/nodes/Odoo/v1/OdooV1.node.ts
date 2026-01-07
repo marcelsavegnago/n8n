@@ -118,7 +118,7 @@ export class OdooV1 implements INodeType {
 
 				const response = await odooGetModelFields.call(this, db, userID, password, resource, url);
 				const options = Object.entries(response).map(([key, field]) => {
-					const optionField: Record<string, string> = field;
+					const optionField: Record<string, string> = field as Record<string, string>;
 					try {
 						optionField.name = capitalCase(optionField.name);
 					} catch (error) {

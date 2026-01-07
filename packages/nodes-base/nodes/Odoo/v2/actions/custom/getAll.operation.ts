@@ -229,12 +229,16 @@ export async function execute(
 	customResource: string,
 ) {
 	const returnAll = this.getNodeParameter('returnAll', index);
-	const options = this.getNodeParameter('options', index);
-	const fields: IDataObject[] = options.fieldsList;
+	const options = this.getNodeParameter('options', index) as IDataObject;
+	const fields: IDataObject[] = (options.fieldsList as IDataObject[]) || [];
 	const customFilterToggle = this.getNodeParameter('customFilterToggle', index);
 
-	const customFilter: string = this.getNodeParameter('customFilter', index, '');
-	const basicFilter: IOdooFilterOperations = this.getNodeParameter('basicFilter', index, {});
+	const customFilter: string = this.getNodeParameter('customFilter', index, '') as string;
+	const basicFilter: IOdooFilterOperations = this.getNodeParameter(
+		'basicFilter',
+		index,
+		{},
+	) as IOdooFilterOperations;
 
 	const domain = customFilterToggle
 		? processCustomFilters(this, customFilter) || []

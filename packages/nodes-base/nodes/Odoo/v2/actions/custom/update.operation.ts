@@ -22,8 +22,8 @@ export async function execute(
 	credentials: OdooCredentialsInterface,
 	customResource: string,
 ) {
-	const customResourceId: string = this.getNodeParameter('customResourceId', index);
-	const fields: IDataObject = this.getNodeParameter('fieldsToCreateOrUpdate', index);
+	const customResourceId: string = this.getNodeParameter('customResourceId', index) as string;
+	const fields: IDataObject = this.getNodeParameter('fieldsToCreateOrUpdate', index) as IDataObject;
 	await odooHTTPRequest.call(this, credentials, customResource, 'write', [+customResourceId], {
 		vals: processNameValueFields(fields),
 	});

@@ -22,7 +22,7 @@ export async function execute(
 	credentials: OdooCredentialsInterface,
 	customResource: string,
 ) {
-	const customResourceId: string = this.getNodeParameter('customResourceId', index);
+	const customResourceId: string = this.getNodeParameter('customResourceId', index) as string;
 	const options = this.getNodeParameter('options', index);
 	const fields = (options.fieldsList as IDataObject[]) || [];
 
